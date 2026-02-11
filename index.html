@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffc3e1 0%, #ff9ec4 50%, #ffc3e1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 15s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Card Container */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cardFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .card::before {
+            content: '💕';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        .card-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-message {
+            font-size: 20px;
+            color: #d63384;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-style: italic;
+            min-height: 100px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.5);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .card-counter {
+            font-size: 18px;
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 48px;
+            text-shadow: 2px 2px 10px rgba(255, 105, 180, 0.8);
+            z-index: 5;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        /* Corner Hearts */
+        .corner-heart {
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .corner-heart.top-left {
+            top: 20px;
+            left: 20px;
+            color: #ffb3d9;
+        }
+
+        .corner-heart.top-right {
+            top: 20px;
+            right: 20px;
+            color: #ff69b4;
+        }
+
+        .corner-heart.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            color: #ff1493;
+        }
+
+        .corner-heart.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            color: #ffb3d9;
+        }
+
+        /* Final Card Styles */
+        .final-card {
+            display: none;
+        }
+
+        .final-card.active {
+            display: block;
+        }
+
+        .question {
+            font-size: 36px;
+            color: #ff1493;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .button-container {
+            position: relative;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+            font-weight: bold;
+            position: relative;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ddd, #bbb);
+            color: #666;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .celebration {
+            display: none;
+            text-align: center;
+        }
+
+        .celebration.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .celebration h2 {
+            font-size: 48px;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            font-size: 24px;
+            color: #d63384;
+            font-style: italic;
+        }
+
+        .fireworks {
+            font-size: 60px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Happy Valentine's Day! 💖</h1>
+
+    <!-- Corner Hearts -->
+    <div class="corner-heart top-left">❤️</div>
+    <div class="corner-heart top-right">💕</div>
+    <div class="corner-heart bottom-left">💗</div>
+    <div class="corner-heart bottom-right">💖</div>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- Card Container -->
+    <div class="card-container">
+        <div class="card" id="regular-card">
+            <img id="card-image" class="card-image" src="" alt="Memory">
+            <p id="card-message" class="card-message"></p>
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn" onclick="previousCard()">← Previous</button>
+                <span class="card-counter">
+                    <span id="current-card">1</span> / <span id="total-cards">10</span>
+                </span>
+                <button class="nav-btn" id="next-btn" onclick="nextCard()">Next →</button>
+            </div>
+        </div>
+
+        <!-- Final Question Card -->
+        <div class="card final-card" id="final-card">
+            <div id="question-section">
+                <p class="question">So Will you be my Valentine? 💖</p>
+                <div class="button-container" id="button-container">
+                    <button class="yes-btn" onclick="handleYes()">YES! 💕</button>
+                    <button class="no-btn" id="no-btn" onmouseenter="handleNo()">No</button>
+                </div>
+            </div>
+            <div class="celebration" id="celebration">
+                <div class="fireworks">🎉✨💖✨🎉</div>
+                <h2>woohoo! 🎊</h2>
+                <p>I knew you'd say yes! ❤️</p>
+                <p style="margin-top: 20px;">You've made me the happiest person alive!</p>
+                <p style="margin-top: 30px; font-size: 48px;">💕💖💗💘💝</p>
+            </div>
+            <div class="navigation" style="margin-top: 40px;">
+                <button class="nav-btn" onclick="goBackToCards()">← Back to Cards</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // YOUR PERSONALIZED CARDS - Replace images with your photos!
+        const cards = [
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.23.jpeg",
+                message: "8 months ago, I met someone who would completely change my life. That someone was you. From the very first moment, I knew you were special. ❤️"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.24.jpeg",
+                message: "Those first 3 months of getting to know you were magical. Every conversation, every laugh, every moment made me fall for you more and more. 💕"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.25 (1).jpeg",
+                message: "5 months ago, we officially started dating, and it's been the best 5 months of my life. You make every single day brighter just by being you. 🌹"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.25 (2).jpeg",
+                message: "You're my favorite in the entire world. You mean so much to me and I want to keep you all to myself. 😊💖"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.25.jpeg",
+                message: "I love how you make me laugh even on my worst days. Your sense of humor, your kindness, your beautiful soul. everything about you is perfect. 💗"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.49 (1).jpeg",
+                message: "Thank you for being patient with me, for understanding me, and for loving me exactly as I am. You're my safe place. 🏡❤️"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.49.jpeg",
+                message: "I'm grateful for everything you have done and been to me. Things are difficult right now But I promise I'll do my best to make things work because I'm happiest when I'm with you. 🌟"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.50.jpeg",
+                message: "Only couple months and we'll finally meet I can't wait to see the woman I want to spend my life with forever 💝"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.51.jpeg",
+                message: "I can't wait to make a million more memories with you. Here's to our future - filled with love, laughter, and endless happiness. 🌈💕"
+            },
+            {
+                image: "img/WhatsApp Image 2026-02-11 at 12.27.52.jpeg",
+                message: "You're not just my girlfriend - you're my best friend, my partner, my everything. I love you more than words could ever express. 💖✨"
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let noButtonClicks = 0;
+
+        // Initialize
+        function init() {
+            document.getElementById('total-cards').textContent = cards.length;
+            updateCard();
+            createFloatingHearts();
+        }
+
+        // Update Card Display
+        function updateCard() {
+            if (currentCardIndex < cards.length) {
+                document.getElementById('regular-card').style.display = 'block';
+                document.getElementById('final-card').classList.remove('active');
+                
+                const card = cards[currentCardIndex];
+                document.getElementById('card-image').src = card.image;
+                document.getElementById('card-message').textContent = card.message;
+                document.getElementById('current-card').textContent = currentCardIndex + 1;
+                
+                // Disable previous button on first card
+                document.getElementById('prev-btn').disabled = currentCardIndex === 0;
+            }
+        }
+
+        // Next Card
+        function nextCard() {
+            if (currentCardIndex < cards.length - 1) {
+                currentCardIndex++;
+                updateCard();
+            } else {
+                // Show final question card
+                showFinalCard();
+            }
+        }
+
+        // Previous Card
+        function previousCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCard();
+            }
+        }
+
+        // Show Final Question Card
+        function showFinalCard() {
+            document.getElementById('regular-card').style.display = 'none';
+            document.getElementById('final-card').classList.add('active');
+        }
+
+        // Go back to cards
+        function goBackToCards() {
+            currentCardIndex = 0;
+            noButtonClicks = 0;
+            document.getElementById('question-section').style.display = 'block';
+            document.getElementById('celebration').classList.remove('active');
+            document.getElementById('no-btn').style.display = 'block';
+            document.getElementById('no-btn').style.position = 'relative';
+            document.getElementById('no-btn').style.transform = 'none';
+            updateCard();
+        }
+
+        // Handle Yes Button
+        function handleYes() {
+            document.getElementById('question-section').style.display = 'none';
+            document.getElementById('celebration').classList.add('active');
+            createConfetti();
+        }
+
+        // Handle No Button - Move it randomly when hovering
+        function handleNo() {
+            noButtonClicks++;
+            const noBtn = document.getElementById('no-btn');
+            const container = document.getElementById('button-container');
+            
+            // Change position to absolute after first hover
+            if (noButtonClicks === 1) {
+                noBtn.style.position = 'absolute';
+            }
+            
+            // Get container dimensions
+            const containerRect = container.getBoundingClientRect();
+            
+            // Random position within container
+            const maxX = containerRect.width - 180;
+            const maxY = containerRect.height - 70;
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.left = '50%';
+            noBtn.style.top = '50%';
+            noBtn.style.transform = `translate(calc(-50% + ${randomX}px), calc(-50% + ${randomY}px))`;
+            
+            // Make Yes button bigger with each attempt
+            const yesBtn = document.querySelector('.yes-btn');
+            const newSize = 1 + (noButtonClicks * 0.15);
+            yesBtn.style.transform = `scale(${newSize})`;
+            
+            // After 5 attempts, hide No button completely
+            if (noButtonClicks >= 5) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        // Create Floating Hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Create Confetti Effect
+        function createConfetti() {
+            const container = document.getElementById('hearts-container');
+            const confettiSymbols = ['💖', '💕', '💗', '💝', '💘', '🎉', '✨', '⭐'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'heart';
+                confetti.textContent = confettiSymbols[Math.floor(Math.random() * confettiSymbols.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.fontSize = (Math.random() * 40 + 20) + 'px';
+                container.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('regular-card').style.display !== 'none') {
+                if (e.key === 'ArrowLeft') previousCard();
+                if (e.key === 'ArrowRight') nextCard();
+            }
+        });
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
